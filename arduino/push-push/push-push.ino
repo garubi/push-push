@@ -11,20 +11,23 @@
 // Author url: https://github.com/garubi
 // Author email: sgaruti@gmail.com
 
-// *************** START EDITING HERE *********************** //
-// Depending on the number of buttons you'll use
-// edit the following defines
+// Copy pins_local.h.example to pins_local.h to override the default wiring.
+#ifdef __has_include
+  #if __has_include("pins_local.h")
+    #include "pins_local.h"
+  #endif
+#endif
 
-  // Write the number of buttons used (For Arduino Leonardo I recommend no more than 20)
-  #define NUM_BUTTONS 2
+#ifndef PUSH_PUSH_BUTTON_PINS
+  #define PUSH_PUSH_BUTTON_PINS 2, 3
+#endif
 
-  // Write the Digital Pins where the buttons are connected
-  const int buttonPins[NUM_BUTTONS] = {2, 3};
+const int buttonPins[] = {PUSH_PUSH_BUTTON_PINS};
+const int NUM_BUTTONS = sizeof(buttonPins) / sizeof(buttonPins[0]);
+static_assert(NUM_BUTTONS >= 1 && NUM_BUTTONS <= 20, "Use 1 to 20 button pins");
 
-  // Debounce time in milliseconds to avoid accidental repeats
-  #define DEBOUNCE_TIME_MS 150
-
-// *************** STOP EDITING HERE  ********************** //
+// Debounce time in milliseconds to avoid accidental repeats
+#define DEBOUNCE_TIME_MS 150
 
 // Define the maximum size of the keystroke to send for each button (in bytes)
 #define KEYS_SEQUENCE_SIZE 5

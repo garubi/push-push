@@ -1,0 +1,2 @@
+// List digital pins in button order, starting with button 1.
+#define PUSH_PUSH_BUTTON_PINS 4, 6, 8

@@ -25,13 +25,7 @@ The MIDI SysEx protocol is the integration backbone - see [SYSEX-MIDI-IMPLEMENTA
 
 ### Arduino Firmware ([push-push.ino](../arduino/push-push/push-push.ino))
 
-**User-configurable section** (lines 14-23):
-```cpp
-#define NUM_BUTTONS 2
-const int buttonPins[NUM_BUTTONS] = {2, 3};
-#define DEBOUNCE_TIME_MS 150
-```
-This is the ONLY section users should edit for hardware customization.
+**Button wiring**: Copy `pins_local.h.example` to the ignored `pins_local.h` beside the sketch. Set `PUSH_PUSH_BUTTON_PINS` in button order. The sketch defaults to pins 2 and 3 and derives `NUM_BUTTONS` from the array.
 
 **Core components**:
 - `keySequence[NUM_BUTTONS][KEYS_SEQUENCE_SIZE]`: 2D array storing button→keystroke mappings

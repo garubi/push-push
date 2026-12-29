@@ -17,32 +17,25 @@ The script expects to be run on a **Arduino Leonardo** or **Arduino Pro Micro**,
 
 All you have to do is connect one end of each push button to the GND pin and the other to one of the available digital pins.
 
-Then update the script (see [section below](#the-software)) with the number of buttons connected and the digital pins they are connected to
+If your wiring differs from the default, [configure the button pins](#the-software) before compiling.
+
 
 You can find some example schematics in the [`/schematics`](/schematics/) folder
 
 ![A wiring example for 2 buttons](/schematics/wiring-example.png)
 
 ## The software
-If you are using just 2 buttons, you can use the `push-push.ino` file included in the [/arduino/push-push](/arduino/push-push/) folder without any modification. Just install the required libraries (see below), compile and upload it to your Arduino.
+The sketch in [arduino/push-push](arduino/push-push/) defaults to two buttons on digital pins 2 and 3. For this wiring, install the libraries below and compile and upload as usual.
 
-If you have a different number of buttons, you have to change just two rows in the script
+For different wiring, copy `pins_local.h.example` to `pins_local.h` next to `push-push.ino`. Edit only the copy, which Git ignores. For example:
 
-At the beginning the script, find the following section and change the buttons count  and Pin numbers with yours
-```C++
-// *************** START EDITING HERE *********************** //
-// Depending on the number of buttons you'll use
-// edit the following defines
-
-  // Write the number of buttons used (For Arduino Leonardo I recommend no more than 20)
-  #define NUM_BUTTONS 2
-
-  // Write the Digital Pins where the buttons are connected to
-  const int buttonPins[NUM_BUTTONS] = {2, 3};
-
-// *************** STOP EDITING HERE  ********************** //
+```cpp
+#define PUSH_PUSH_BUTTON_PINS 4, 6, 8
 ```
-When finished, save the script, compile and upload
+
+List 1 to 20 distinct digital pins available on your board. The first pin is button 1 in the editor, the second is button 2, and so on. The sketch counts the buttons automatically. Recompile and upload after changing the list. Delete `pins_local.h` to restore the defaults.
+
+Local overrides require a compiler with `__has_include` support (tested with Arduino AVR Boards 1.8.6 on Leonardo). Older compilers without this feature use pins 2 and 3 even if the file exists.
 
 >[!WARNING]
 >Be sure to have the following libraries installed in your IDE before compiling.
